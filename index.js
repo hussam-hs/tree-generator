@@ -32,8 +32,13 @@ function generateTree(levels, outputPath) {
     result.push("TTTTT");
 
     const maxLength = Math.max(...result.map((line) => line.length));
-    const centeredResult = result.map((line) => {
-        const padding = Math.floor((maxLength - line.length) / 2);
+    const centeredResult = result.map((line, i) => {
+        let padding = Math.floor((maxLength - line.length) / 2);
+
+        if (i % 2 === 0 && i > 1 && i < result.length - 2 && padding > 0) {
+            padding--;
+        }
+        padding = Math.max(0, padding);
         return " ".repeat(padding) + line;
     });
 

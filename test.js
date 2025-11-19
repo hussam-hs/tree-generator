@@ -9,9 +9,18 @@ function generateExpected(levels) {
     for (let i = 0; i < levels; i++) {
         let line = "";
         if (i % 2 === 0) line += "@";
+
         const starsCount = 5 + i * 4;
-        for (let j = 0; j < starsCount; j++) line += "*";
+
+        for (let j = 0; j < starsCount; j++) {
+            line += "*";
+            if (j < starsCount - 1) {
+                line += " ";
+            }
+        }
+
         if (i % 2 === 1) line += "@";
+
         lines.push(line);
     }
 
@@ -19,6 +28,7 @@ function generateExpected(levels) {
     lines.push("TTTTT");
     return lines;
 }
+
 
 function normalize(line) {
     return line.replace(/\s+/g, '');
@@ -87,3 +97,5 @@ function runTests() {
 }
 
 runTests();
+
+
